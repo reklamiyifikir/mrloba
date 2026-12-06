@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. Sınıf Zekât ve Sadaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, öğretici, güven veren ders föyü; öğrenci için sade
+   IDEA: Bakara 261'deki yedi başaklı tane; paylaşılan mal çoğalır
+   PICTURE: yedi başaklı tek bir buğday sapı, kökte tek tane
+   COLOUR and TYPE: buğday altını vurgu, koyu yeşil ana renk, beyaz zemin; Lexend (okunabilirlik)
+   LAYOUT: üstte başlık + başak, sonra konu bölümleri, kutu tipleri sabit, en sonda test */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10201a);--ink:light-dark(#17261f,#e8efe9);--soft:light-dark(#4b5d54,#a9bbb1);--g:light-dark(#1f5f4a,#7fc4a6);--gbg:light-dark(#e9f3ee,#173328);--w:light-dark(#b9821f,#e2b45a);--wbg:light-dark(#fbf3e2,#2e2714);--r:light-dark(#a33b2b,#f08b78);--rbg:light-dark(#fbecea,#3a1f1b);--line:light-dark(#d9e2dd,#2a4237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header.band{background:var(--g);color:#fff}
+.hero{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-size:30px;line-height:1.15;margin:0 0 16px;color:var(--g);text-wrap:balance}
+h3{font-size:20px;margin:22px 0 8px}
+.lead{font-size:18px;opacity:.92;max-width:34em}
+.hero svg{width:100%;height:auto;max-height:360px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--g);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:20px}
+nav a:focus-visible,summary:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+section{border-bottom:1px solid var(--line)}
+.box{border-radius:12px;padding:16px 20px;margin:18px 0}
+.box b.t{display:block;font-size:14px;margin-bottom:4px}
+.ayet{background:var(--wbg);border-inline-start:5px solid var(--w)}
+.ayet .src{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+.kav{background:var(--gbg)}
+.yan{background:var(--rbg);border-inline-start:5px solid var(--r)}
+.yan b.t{color:var(--r)}
+.dus{border:2px dashed var(--g)}
+.lgs{border:2px solid var(--w)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--g)}
+ol.q{padding-inline-start:22px}
+ol.q>li{margin-bottom:22px}
+ol.opt{list-style:upper-alpha;padding-inline-start:26px;margin:6px 0}
+details{background:var(--gbg);border-radius:12px;padding:14px 18px;margin-top:20px}
+summary{cursor:pointer;font-weight:700;color:var(--g);min-height:44px;display:flex;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:240px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--g)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.ear{animation:grow .9s ease-out both}}
+@keyframes grow{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+ <div class="hero">
+  <div>
+   <p style="margin:0 0 8px;opacity:.85">8. Sınıf Din Kültürü ve Ahlak Bilgisi · 2. Ünite</p>
+   <h1>Zekât ve Sadaka: paylaştıkça çoğalan iyilik</h1>
+   <p class="lead">Bir tane toprağa düşer, yedi başak verir. Kur'an, Allah yolunda harcanan malı bu örnekle anlatır. Bu ünitede zekâtı, sadakayı, kimlere verildiğini, Hz. Şuayb'ı ve Mâûn Suresi'ni öğreneceğiz.</p>
+  </div>
+  <svg viewBox="0 0 320 320" role="img" aria-label="Yedi başaklı buğday sapı">
+   <ellipse cx="160" cy="300" rx="110" ry="12" fill="#000" opacity=".18"/>
+   <path d="M160 296 C158 230 162 170 160 110" stroke="#e2c27a" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="160" cy="296" r="8" fill="#f2d48c"/>
+   <defs><g id="e"><ellipse rx="11" ry="26" fill="#e2b45a"/><ellipse rx="5" ry="20" cx="-2" cy="-2" fill="#f6dc9c"/></g></defs>
+   <g class="ear" style="transform-origin:160px 150px">
+    <path d="M160 200 Q120 190 92 160 M160 200 Q200 190 228 160 M160 160 Q125 145 104 108 M160 160 Q195 145 216 108 M160 125 Q135 105 128 70 M160 125 Q185 105 192 70" stroke="#e2c27a" stroke-width="3" fill="none"/>
+    <use href="#e" transform="translate(88 150) rotate(-50)"/><use href="#e" transform="translate(232 150) rotate(50)"/>
+    <use href="#e" transform="translate(100 98) rotate(-35)"/><use href="#e" transform="translate(220 98) rotate(35)"/>
+    <use href="#e" transform="translate(126 60) rotate(-15)"/><use href="#e" transform="translate(194 60) rotate(15)"/>
+    <use href="#e" transform="translate(160 78)"/>
+   </g>
+   <text x="160" y="22" text-anchor="middle" fill="#fff" font-size="14" font-family="Lexend">1 tane → 7 başak → 700 tane</text>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Bölümler">
+ <a href="#onem">Paylaşmanın önemi</a><a href="#zekat">Zekât</a><a href="#sadaka">Sadaka</a><a href="#kimlere">Kimlere verilir?</a><a href="#fayda">Faydaları</a><a href="#suayb">Hz. Şuayb</a><a href="#maun">Mâûn Suresi</a><a href="#tekrar">Kısa tekrar</a><a href="#test">Mini test</a>
+</nav>
+
+<main>
+<section class="band" id="onem"><div class="wrap">
+ <h2>1. İslam'da paylaşma ve yardımlaşma</h2>
+ <p>İslam, malın gerçek sahibinin Allah olduğunu, insana ise emanet olarak verildiğini öğretir. Bu yüzden Müslüman sahip olduklarını yalnız kendisi için değil, ihtiyaç sahipleriyle paylaşmak için de kullanır. Paylaşma; kıskançlığı azaltır, kardeşliği güçlendirir ve toplumda güven ortamı oluşturur.</p>
+ <div class="box ayet"><b class="t">Ayet</b>"Mallarını Allah yolunda harcayanların durumu, yedi başak bitiren ve her başakta yüz tane bulunan bir tohumun durumu gibidir. Allah dilediğine kat kat verir..."<span class="src">Bakara Suresi, 261. ayet</span></div>
+ <div class="box ayet"><b class="t">Ayet</b>"Sevdiğiniz şeylerden Allah yolunda harcamadıkça iyiliğe asla erişemezsiniz..."<span class="src">Âl-i İmrân Suresi, 92. ayet</span></div>
+ <div class="box dus"><b class="t">Düşünme sorusu</b>Elindeki bir şeyi paylaştığında azalan nedir, çoğalan nedir? Bakara 261'deki başak örneğini bu soruyla birlikte düşün.</div>
+</div></section>
+
+<section class="band" id="zekat"><div class="wrap">
+ <h2>2. Zekât: belirli şartları taşıyana farz olan ibadet</h2>
+ <div class="box kav"><b class="t">Kavram</b><b>Zekât:</b> Sözlükte "artmak, temizlenmek, bereketlenmek" demektir. Dinde ise zengin sayılan Müslümanın, malının belli bir miktarını her yıl Allah rızası için ihtiyaç sahiplerine vermesidir. Zekât, İslam'ın beş şartından biridir.</div>
+ <div class="box ayet"><b class="t">Ayet</b>"Namazı kılın, zekâtı verin..."<span class="src">Bakara Suresi, 43. ayet</span></div>
+ <h3>Zekât kimlere farzdır?</h3>
+ <div class="grid2">
+  <div class="box kav" style="margin:0"><b class="t">Kişiyle ilgili şartlar</b>Müslüman olmak · Akıllı olmak · Ergenlik çağına girmiş olmak · Hür olmak</div>
+  <div class="box kav" style="margin:0"><b class="t">Malla ilgili şartlar</b>Nisap miktarı mala sahip olmak · Malın temel ihtiyaçlardan ve borçtan fazla olması · Üzerinden bir yıl geçmesi · Malın artıcı (çoğalma özelliği olan) olması</div>
+ </div>
+ <div class="box kav"><b class="t">Kavram</b><b>Nisap:</b> Zekât vermek için sahip olunması gereken en az mal miktarıdır. Altın ve para için ölçü 80,18 gram altın ya da bu değerde paradır. Para, altın ve ticaret malında verilecek miktar <b>kırkta bir</b>dir (%2,5).</div>
+ <h3>Zekâtı verilen mallar</h3>
+ <table class="stack"><thead><tr><th>Mal türü</th><th>Örnek</th><th>Verilen miktar</th></tr></thead><tbody>
+  <tr><td>Altın, gümüş, para</td><td>Birikim, döviz, banka hesabı</td><td>Kırkta bir</td></tr>
+  <tr><td>Ticaret malı</td><td>Dükkândaki satılık ürünler</td><td>Kırkta bir</td></tr>
+  <tr><td>Hayvanlar</td><td>Koyun, keçi, sığır, deve</td><td>Sayıya göre belirlenir</td></tr>
+  <tr><td>Toprak ürünleri (öşür)</td><td>Buğday, meyve, sebze</td><td>Sulama zahmetine göre onda bir ya da yirmide bir</td></tr>
+ </tbody></table>
+ <div class="box yan"><b class="t">Sık yapılan yanlış</b>"Zekât sadece Ramazan'da verilir." Yanlış. Zekât, mal üzerinden bir yıl geçince verilir. Ramazan'da verilmesi bir gelenektir, şart değildir. Ramazan'a bağlı olan <b>fıtır sadakası</b>dır (fitre).</div>
+</div></section>
+
+<section class="band" id="sadaka"><div class="wrap">
+ <h2>3. Sadaka: herkesin yapabileceği iyilik</h2>
+ <div class="box kav"><b class="t">Kavram</b><b>Sadaka:</b> Allah rızası için karşılık beklemeden yapılan her türlü maddi ve manevi yardımdır. Belirli bir miktarı, zamanı ya da zenginlik şartı yoktur.</div>
+ <table class="stack"><thead><tr><th>Sadaka türü</th><th>Açıklama</th><th>Örnek</th></tr></thead><tbody>
+  <tr><td>Maddi sadaka</td><td>Mal ya da para ile yapılan yardım</td><td>İhtiyaç sahibine yiyecek, giysi vermek</td></tr>
+  <tr><td>Manevi sadaka</td><td>Söz ve davranışla yapılan iyilik</td><td>Gülümsemek, yoldaki taşı kaldırmak, güzel söz söylemek</td></tr>
+  <tr><td>Fıtır sadakası (fitre)</td><td>Durumu iyi olan Müslümanın Ramazan'da kendisi ve bakmakla yükümlü olduğu kişiler için verdiği sadaka; bayram namazından önce verilmesi uygundur</td><td>Kişi başı bir günlük yiyecek bedeli</td></tr>
+  <tr><td>Sadaka-i câriye</td><td>Sevabı kişi öldükten sonra da devam eden kalıcı iyilik</td><td>Okul, çeşme, kütüphane yaptırmak; fidan dikmek</td></tr>
+ </tbody></table>
+ <div class="box ayet"><b class="t">Hadis</b>"Kardeşini güler yüzle karşılaman sadakadır."<span class="src">Tirmizî, Birr, 36</span></div>
+ <div class="box ayet"><b class="t">Hadis</b>"İnsan ölünce ameli kesilir; ancak üç şey müstesnadır: sadaka-i câriye, kendisinden faydalanılan ilim ve kendisine dua eden hayırlı evlat."<span class="src">Müslim, Vasiyyet, 14</span></div>
+ <h3>Zekât ile sadaka arasındaki fark</h3>
+ <table class="stack"><thead><tr><th>Özellik</th><th>Zekât</th><th>Sadaka</th></tr></thead><tbody>
+  <tr><td>Hükmü</td><td>Farz</td><td>Gönüllü (fitre hariç)</td></tr>
+  <tr><td>Kim verir?</td><td>Şartları taşıyan zengin Müslüman</td><td>Herkes</td></tr>
+  <tr><td>Miktar</td><td>Belirli (ör. kırkta bir)</td><td>Belirsiz</td></tr>
+  <tr><td>Zaman</td><td>Mal üzerinden bir yıl geçince</td><td>Her zaman</td></tr>
+  <tr><td>Şekil</td><td>Yalnız maddi</td><td>Maddi ve manevi</td></tr>
+ </tbody></table>
+ <div class="box yan"><b class="t">Sık yapılan yanlış</b>"Sadaka sadece parayla verilir." Yanlış. Tebessüm, güzel söz ve yardım eli de sadakadır. Bu yüzden zengin olmayan bir öğrenci de sadaka verebilir.</div>
+</div></section>
+
+<section class="band" id="kimlere"><div class="wrap">
+ <h2>4. Zekât kimlere verilir?</h2>
+ <div class="box ayet"><b class="t">Ayet</b>"Sadakalar (zekâtlar) Allah'tan bir farz olarak ancak yoksullara, düşkünlere, onu toplayan görevlilere, kalpleri İslam'a ısındırılacak olanlara, kölelere, borçlulara, Allah yolunda olanlara ve yolda kalmışlara mahsustur..."<span class="src">Tevbe Suresi, 60. ayet</span></div>
+ <div class="grid2">
+  <div class="box kav" style="margin:0"><b class="t">Zekât verilebilenler (Tevbe 60)</b>1. Fakirler · 2. Miskinler (hiçbir şeyi olmayanlar) · 3. Zekât toplama görevlileri · 4. Kalpleri İslam'a ısındırılacak olanlar · 5. Köleler (özgürlüğüne kavuşması için) · 6. Borçlular · 7. Allah yolunda olanlar · 8. Yolda kalmışlar</div>
+  <div class="box yan" style="margin:0"><b class="t">Zekât verilemeyenler</b>Anne, baba, dede, nine · Çocuk ve torunlar · Eşler birbirine · Zengin olanlar. Bu kişilere yardım edilir ama bu yardım zekât sayılmaz; onlara bakmak zaten kişinin görevidir.</div>
+ </div>
+ <div class="box dus"><b class="t">Düşünme sorusu</b>Bir kişinin kendi annesine verdiği para neden zekât sayılmaz? İpucu: Anne ve babanın ihtiyaçlarını karşılamak çocuğun zaten görevidir.</div>
+</div></section>
+
+<section class="band" id="fayda"><div class="wrap">
+ <h2>5. Zekât ve sadakanın faydaları</h2>
+ <div class="grid2">
+  <div class="box kav" style="margin:0"><b class="t">Bireye faydası</b>Cimrilikten ve mal hırsından arındırır · Şükür duygusunu geliştirir · Malı bereketlendirir · Allah'ın rızasını kazandırır</div>
+  <div class="box kav" style="margin:0"><b class="t">Topluma faydası</b>Zengin ile yoksul arasındaki uçurumu azaltır · Kıskançlık ve kini önler · Sevgi ve kardeşliği güçlendirir · Toplumsal huzur ve güven sağlar</div>
+ </div>
+ <div class="box ayet"><b class="t">Hadis</b>"Sadaka malı eksiltmez."<span class="src">Müslim, Birr, 69</span></div>
+</div></section>
+
+<section class="band" id="suayb"><div class="wrap">
+ <h2>6. Bir peygamber tanıyorum: Hz. Şuayb</h2>
+ <p>Hz. Şuayb, <b>Medyen</b> halkına gönderilmiş bir peygamberdir. Medyen halkı ticaretle uğraşıyordu, ancak alışverişte <b>ölçü ve tartıda hile</b> yapıyor, insanların hakkını yiyordu. Hz. Şuayb onları tek olan Allah'a inanmaya, ölçü ve tartıyı tam yapmaya, yeryüzünde bozgunculuk yapmamaya çağırdı.</p>
+ <p>Kavminin ileri gelenleri onu dinlemedi, alay etti ve onu yurdundan çıkarmakla tehdit etti. Uyarılara kulak vermeyen bu topluluk, sonunda helak edildi. Hz. Şuayb ve ona inananlar ise kurtuldu.</p>
+ <div class="box ayet"><b class="t">Ayet</b>"...Ölçüyü ve tartıyı tam yapın, insanların mallarını eksiltmeyin, yeryüzü düzene konulduktan sonra orada bozgunculuk yapmayın..."<span class="src">A'râf Suresi, 85. ayet</span></div>
+ <div class="box kav"><b class="t">Kıssadan çıkan mesaj</b>Ticarette dürüstlük ve başkasının hakkına saygı, imanın bir gereğidir. Kul hakkı, paylaşmanın tam tersidir: paylaşan toplum güçlenir, hak yiyen toplum çöker.</div>
+</div></section>
+
+<section class="band" id="maun"><div class="wrap">
+ <h2>7. Bir sure tanıyorum: Mâûn Suresi</h2>
+ <p>Mâûn Suresi Mekke döneminde inmiştir ve 7 ayettir. "Mâûn" kelimesi, "küçük yardım, hayırda kullanılan eşya" anlamına gelir. Sure, dini yalanlayanın davranışlarını anlatarak inanç ile davranış arasındaki bağı gösterir.</p>
+ <table class="stack"><thead><tr><th>Ayet</th><th>Meali</th></tr></thead><tbody>
+  <tr><td>1</td><td>Dini yalanlayanı gördün mü?</td></tr>
+  <tr><td>2</td><td>İşte o, yetimi itip kakar,</td></tr>
+  <tr><td>3</td><td>Yoksulu doyurmaya teşvik etmez.</td></tr>
+  <tr><td>4-5</td><td>Vay haline o namaz kılanların ki, onlar namazlarını ciddiye almazlar.</td></tr>
+  <tr><td>6</td><td>Onlar gösteriş yaparlar.</td></tr>
+  <tr><td>7</td><td>Ve en küçük yardımı bile esirgerler.</td></tr>
+ </tbody></table>
+ <p class="note">Meal, Diyanet mealine dayanır. Derste kullanmadan önce ders kitabındaki mealle kelime kelime karşılaştırın.</p>
+ <div class="box kav"><b class="t">Surenin ana mesajları</b>Gerçek iman davranışa yansır · Yetime ve yoksula sahip çıkmak gerekir · İbadet gösteriş için değil, Allah rızası için yapılır · Küçük bir yardımı bile esirgememek gerekir</div>
+ <div class="box yan"><b class="t">Sık yapılan yanlış</b>Sure namazı eleştirmez; namazını ciddiye almayan ve gösteriş için kılan kişiyi eleştirir.</div>
+</div></section>
+
+<section class="band" id="tekrar"><div class="wrap">
+ <h2>8. Kısa tekrar</h2>
+ <table class="stack"><thead><tr><th>Kavram</th><th>Bir cümlede</th></tr></thead><tbody>
+  <tr><td>Zekât</td><td>Şartları taşıyan zengin Müslümana farz, malın belirli bir kısmı</td></tr>
+  <tr><td>Nisap</td><td>Zekât için gereken en az mal miktarı (80,18 g altın)</td></tr>
+  <tr><td>Sadaka</td><td>Karşılık beklemeden yapılan maddi ya da manevi iyilik</td></tr>
+  <tr><td>Fitre</td><td>Ramazan'da, bayram namazından önce verilmesi uygun sadaka</td></tr>
+  <tr><td>Sadaka-i câriye</td><td>Sevabı ölümden sonra da süren kalıcı iyilik</td></tr>
+  <tr><td>Öşür</td><td>Toprak ürünlerinin zekâtı</td></tr>
+  <tr><td>Tevbe 60</td><td>Zekât verilecek sekiz grubu sayan ayet</td></tr>
+  <tr><td>Hz. Şuayb</td><td>Medyen halkını ölçü ve tartıda dürüstlüğe çağıran peygamber</td></tr>
+  <tr><td>Mâûn</td><td>Yetimi ve yoksulu ihmal etmeyi, gösterişi eleştiren 7 ayetlik sure</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" id="test"><div class="wrap">
+ <h2>9. LGS tarzı mini test</h2>
+ <ol class="q">
+  <li>Aşağıdakilerden hangisi zekâtın farz olmasının şartlarından biri <b>değildir</b>?
+   <ol class="opt"><li>Nisap miktarı mala sahip olmak</li><li>Malın üzerinden bir yıl geçmesi</li><li>Akıllı ve ergen olmak</li><li>Hac ibadetini yerine getirmiş olmak</li></ol></li>
+  <li>Kerem Bey bu yıl zekâtını vermek istemektedir. Aşağıdakilerden hangisine verdiği para zekât <b>sayılmaz</b>?
+   <ol class="opt"><li>Borcunu ödeyemeyen komşusuna</li><li>Memleketine dönecek parası kalmayan bir yolcuya</li><li>Kendi annesine</li><li>Okul masraflarını karşılayamayan yoksul bir öğrenciye</li></ol></li>
+  <li>Elif sabah komşusunu güler yüzle selamladı, okul yolundaki kırık şişeleri topladı ve arkadaşına ders çalışırken yardım etti. Elif'in davranışlarından aşağıdaki sonuçlardan hangisine ulaşılabilir?
+   <ol class="opt"><li>Zekât yalnız zengin kişiler tarafından verilir.</li><li>Sadaka yalnız maddi yardımla sınırlı değildir.</li><li>Sadaka belirli bir zamanda verilmelidir.</li><li>Manevi iyilikler zekâtın yerini tutar.</li></ol></li>
+  <li>"Mallarını Allah yolunda harcayanların durumu, yedi başak bitiren ve her başakta yüz tane bulunan bir tohumun durumu gibidir..." (Bakara, 261) Bu ayette asıl vurgulanan düşünce aşağıdakilerden hangisidir?
+   <ol class="opt"><li>Allah yolunda harcanan mal kat kat karşılık bulur.</li><li>Tarımla uğraşmak teşvik edilmiştir.</li><li>Sadaka yalnız tahıl ürünleriyle verilir.</li><li>Zekât yılda bir kez verilmelidir.</li></ol></li>
+  <li>Durumu iyi olan Müslümanın, Ramazan ayında kendisi ve bakmakla yükümlü olduğu kişiler için verdiği, bayram namazından önce verilmesi uygun olan yardım aşağıdakilerden hangisidir?
+   <ol class="opt"><li>Zekât</li><li>Öşür</li><li>Fıtır sadakası</li><li>Sadaka-i câriye</li></ol></li>
+  <li>Hz. Şuayb, ölçü ve tartıda hile yapan Medyen halkını dürüstlüğe çağırmış, uyarılara kulak vermeyen bu topluluk helak olmuştur. Bu kıssadan çıkarılabilecek en doğru mesaj aşağıdakilerden hangisidir?
+   <ol class="opt"><li>Ticarette dürüstlük ve kul hakkına saygı imanın gereğidir.</li><li>Ticaret yapmak dinen uygun görülmemiştir.</li><li>Peygamberler yalnız ibadet konusunda uyarı yapmıştır.</li><li>Zengin olan herkes cezalandırılır.</li></ol></li>
+  <li>Aşağıdakilerden hangisi Mâûn Suresi'nde eleştirilen davranışlardan biri <b>değildir</b>?
+   <ol class="opt"><li>Yetimi itip kakmak</li><li>Yoksulu doyurmaya teşvik etmemek</li><li>İbadette gösteriş yapmak</li><li>Borcunu zamanında ödemek</li></ol></li>
+  <li>Zekât ve sadaka ile ilgili verilen bilgilerden hangileri doğrudur?<br>I. Zekât, şartlarını taşıyan Müslümana farzdır.<br>II. Sadakanın belirli bir miktarı yoktur.<br>III. Zekât yalnız Ramazan ayında verilir.<br>IV. Sadaka manevi yolla da yapılabilir.
+   <ol class="opt"><li>I ve II</li><li>I, II ve IV</li><li>II ve III</li><li>III ve IV</li></ol></li>
+ </ol>
+ <details><summary>Cevap anahtarını göster</summary>
+  <p>1-D · 2-C · 3-B · 4-A · 5-C · 6-A · 7-D · 8-B</p>
+  <p class="note">8. soruda III yanlıştır: zekât Ramazan'a bağlı değildir, mal üzerinden bir yıl geçince verilir. Bu, öğrencilerin en sık düştüğü çeldiricidir.</p>
+ </details>
+</div></section>
+
+<footer class="band"><div class="wrap note">
+ Kaynak: MEB 8. sınıf Din Kültürü ve Ahlak Bilgisi ders kitabı, 2. ünite (Zekât ve Sadaka) konu sırası esas alındı. Meal ifadeleri Diyanet mealine dayanır ve sadeleştirilmiştir. Nisap miktarı (80,18 g altın) Diyanet İşleri Başkanlığı ölçüsüdür.
+</div></footer>
+</main>
+</body>
+</html>
