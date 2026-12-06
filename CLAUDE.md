@@ -9,5 +9,5 @@ Bu repo iki ayrı iş için kullanılır. Bağlamı karıştırma.
 - "Reklam İyifikir" imzası ve ajans içeriği bu klasöre girmez.
 
 ## Reklam İyifikir (ajans) işleri
-- Müşteri tasarım kuralları `ajans/<musteri>/DESIGN.md` dosyalarına eklenecek (henüz hazırlanmadı).
+- Önce `ajans/ORTAK-KURALLAR.md`, sonra ilgili müşteri dosyası okunur: `ajans/destiny-marine/`, `ajans/teknik-tente-pergola/`, `ajans/universal-teknik/`, `ajans/bella-star/` (her birinde DESIGN.md).
 - Müşteriye giden metin yalnız "Reklam İyifikir" imzasıyla biter.
